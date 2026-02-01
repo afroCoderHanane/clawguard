@@ -730,7 +730,7 @@ Contributions are welcome! See our [Contributing Guide](CONTRIBUTING.md) for det
 
 ```bash
 # Clone the repository
-git clone https://github.com/clawguard/clawguard
+git clone https://github.com/afroCoderHanane/clawguard
 cd clawguard
 
 # TypeScript/Node.js
