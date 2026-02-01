@@ -39,6 +39,12 @@ def main():
     watch_parser = subparsers.add_parser("watch", help="Run in watch mode")
     watch_parser.add_argument("policy", nargs="?", default="clawguard.yaml", help="Policy file path")
     
+    # openclaw command
+    openclaw_parser = subparsers.add_parser("openclaw", help="OpenClaw integration")
+    openclaw_subparsers = openclaw_parser.add_subparsers(dest="openclaw_command")
+    install_parser = openclaw_subparsers.add_parser("install", help="Install as OpenClaw skill")
+    install_parser.add_argument("--skills-dir", help="Path to OpenClaw skills directory")
+    
     args = parser.parse_args()
     
     if args.command == "init":
@@ -49,6 +55,11 @@ def main():
         asyncio.run(test_action(args.type, args.action, args.policy))
     elif args.command == "watch":
         watch_mode(args.policy)
+    elif args.command == "openclaw":
+        if args.openclaw_command == "install":
+            openclaw_install(args.skills_dir)
+        else:
+            print_openclaw_help()
     else:
         print_help()
 
@@ -202,16 +213,106 @@ def watch_mode(policy_path: str):
         print("\n🛡️  ClawGuard stopped")
 
 
+def openclaw_install(skills_dir: str | None):
+    """Install ClawGuard as OpenClaw skill."""
+    import os
+    import shutil
+    
+    home = Path.home()
+    
+    # Auto-detect skills directory
+    if not skills_dir:
+        possible_paths = [
+            home / ".openclaw" / "skills",
+            home / ".config" / "openclaw" / "skills",
+            Path.cwd() / ".openclaw" / "skills",
+            Path.cwd() / "skills",
+        ]
+        
+        for p in possible_paths:
+            if p.exists() and p.is_dir():
+                skills_dir = str(p)
+                break
+        
+        if not skills_dir:
+            skills_dir = str(possible_paths[0])  # Default
+    
+    target_dir = Path(skills_dir).expanduser() / "clawguard"
+    
+    print("🛡️  Installing ClawGuard as OpenClaw skill...")
+    print(f"   Target: {target_dir}")
+    
+    try:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        
+        # Create skill files
+        skill_md = '''# ClawGuard Security Skill
+
+A security layer that monitors and controls what OpenClaw can do.
+
+## Instructions
+
+Before executing any shell commands, file operations, or network requests:
+1. Call the appropriate clawguard_check_* function
+2. If blocked, explain why and suggest an alternative
+3. If requires approval, wait for human confirmation
+'''
+        
+        readme = '''# ClawGuard Skill for OpenClaw
+
+Installed by: clawguard openclaw install
+
+Configuration: Edit clawguard.yaml in your project root.
+
+Documentation: https://github.com/afroCoderHanane/clawguard
+'''
+        
+        (target_dir / "skill.md").write_text(skill_md)
+        (target_dir / "README.md").write_text(readme)
+        
+        print("✅ Skill files installed")
+        
+        # Create clawguard.yaml if it doesn't exist
+        if not Path("clawguard.yaml").exists():
+            init_config()
+        else:
+            print("✅ clawguard.yaml already exists")
+        
+        print("\n🎉 ClawGuard installed as OpenClaw skill!")
+        print("\nNext steps:")
+        print("  1. Restart OpenClaw to load the new skill")
+        print("  2. Edit clawguard.yaml to customize your security policy")
+        print("  3. OpenClaw will now check all actions against your policy\n")
+        
+    except Exception as e:
+        print(f"❌ Installation failed: {e}")
+        sys.exit(1)
+
+
+def print_openclaw_help():
+    """Print OpenClaw subcommand help."""
+    print("""
+🛡️  ClawGuard OpenClaw Integration
+
+Usage:
+  clawguard openclaw install [--skills-dir <path>]
+
+Options:
+  --skills-dir <path>  Path to OpenClaw skills directory (auto-detected if not specified)
+""")
+
+
 def print_help():
     """Print help message."""
     print("""
 🛡️  ClawGuard - Runtime Security for AI Agents
 
 Usage:
-  clawguard init                    Create default policy file
-  clawguard validate [policy.yaml]  Validate a policy file
-  clawguard test <type> <action>    Test an action against policy
-  clawguard watch [policy.yaml]     Run in watch mode
+  clawguard init                       Create default policy file
+  clawguard validate [policy.yaml]     Validate a policy file
+  clawguard test <type> <action>       Test an action against policy
+  clawguard watch [policy.yaml]        Run in watch mode
+  clawguard openclaw install           Install as OpenClaw skill
 
 Examples:
   clawguard init
@@ -219,8 +320,9 @@ Examples:
   clawguard test shell "git status"
   clawguard test read "~/.ssh/id_rsa"
   clawguard test network "https://api.anthropic.com"
+  clawguard openclaw install
 
-Documentation: https://github.com/clawguard/clawguard
+Documentation: https://github.com/afroCoderHanane/clawguard
 """)
 
 

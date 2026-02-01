@@ -139,9 +139,20 @@ clawguard test network "https://api.anthropic.com"  # ✅ Allowed
 clawguard test network "https://evil.com"           # ❌ Blocked
 ```
 
-### 3. Integrate with Your Agent
+### 3. Install as OpenClaw Skill (Automatic)
 
-See [Integration with OpenClaw](#integration-with-openclaw) for detailed examples.
+```bash
+clawguard openclaw install
+```
+
+This automatically:
+- Detects your OpenClaw skills directory
+- Copies the ClawGuard skill files
+- Creates `clawguard.yaml` if it doesn't exist
+
+After installation, restart OpenClaw and all actions will be checked against your security policy.
+
+For manual integration or custom setups, see [Integration with OpenClaw](#integration-with-openclaw).
 
 ---
 
