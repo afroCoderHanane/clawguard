@@ -1,0 +1,40 @@
+# npm ignore - exclude dev/source files from package
+
+# Source files (compiled to dist/)
+src/
+tests/
+*.ts
+!*.d.ts
+
+# Dev configs
+tsconfig.json
+.eslintrc*
+vitest.config.*
+.prettierrc*
+
+# Dev/build artifacts
+node_modules/
+coverage/
+.nyc_output/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test outputs
+test-audit.jsonl
+clawguard-audit.jsonl

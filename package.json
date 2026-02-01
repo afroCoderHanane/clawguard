@@ -1,0 +1,71 @@
+{
+    "name": "clawguard",
+    "version": "0.1.0",
+    "description": "Runtime security for AI agents - firewall, audit logging, and human-in-the-loop approval",
+    "author": "ClawGuard Contributors",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/clawguard/clawguard.git"
+    },
+    "homepage": "https://github.com/clawguard/clawguard#readme",
+    "bugs": {
+        "url": "https://github.com/clawguard/clawguard/issues"
+    },
+    "keywords": [
+        "ai",
+        "agent",
+        "security",
+        "firewall",
+        "audit",
+        "openclaw",
+        "clawbot",
+        "llm",
+        "runtime-security",
+        "human-in-the-loop"
+    ],
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./integrations/openclaw": {
+            "types": "./dist/integrations/openclaw.d.ts",
+            "default": "./dist/integrations/openclaw.js"
+        }
+    },
+    "bin": {
+        "clawguard": "./dist/index.js"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch",
+        "test": "vitest",
+        "test:coverage": "vitest --coverage",
+        "lint": "eslint src --ext .ts",
+        "prepublishOnly": "npm run build",
+        "clawguard": "ts-node src/index.ts"
+    },
+    "dependencies": {
+        "yaml": "^2.3.4"
+    },
+    "devDependencies": {
+        "@types/node": "^20.19.30",
+        "@typescript-eslint/eslint-plugin": "^6.13.0",
+        "@typescript-eslint/parser": "^6.13.0",
+        "eslint": "^8.55.0",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.3.2",
+        "vitest": "^1.0.0"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}
