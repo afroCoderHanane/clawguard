@@ -1,3 +1,14 @@
+---
+name: clawguard
+description: Runtime security layer that intercepts shell commands, file operations, and network requests for AI agents
+version: 0.1.0
+author: afroCoderHanane
+triggers:
+  - clawguard_check_shell
+  - clawguard_check_file
+  - clawguard_check_network
+---
+
 # ClawGuard Security Skill
 
 A security layer that monitors and controls what OpenClaw can do. Think of it as a firewall for your AI assistant.
